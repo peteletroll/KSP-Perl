@@ -129,18 +129,20 @@ sub isnumber($) {
 	isdual($x) || looks_like_number($x);
 }
 
+sub stumpff_thr() { 8e-6 }
+
 sub stumpff2($) {
 	my ($z) = @_;
-	$z > 0 and return (1 - cos(sqrt($z))) / $z;
-	$z < 0 and return (cosh(sqrt(-$z)) - 1) / (-$z);
-	return 1.0/2;
+	$z > stumpff_thr and return (1 - cos(sqrt($z))) / $z;
+	$z < -stumpff_thr and return (cosh(sqrt(-$z)) - 1) / (-$z);
+	1.0 / 2 - $z / 24 + $z * $z / 720 - $z * $z * $z / 40320
 }
 
 sub stumpff3($) {
 	my ($z) = @_;
-	$z > 0 and return (sqrt($z) - sin(sqrt($z))) / sqrt($z) ** 3;
-	$z < 0 and return (sinh(sqrt(-$z)) - sqrt(-$z)) / sqrt(-$z) ** 3;
-	return 1.0/6;
+	$z > stumpff_thr and return (sqrt($z) - sin(sqrt($z))) / sqrt($z) ** 3;
+	$z < -stumpff_thr and return (sinh(sqrt(-$z)) - sqrt(-$z)) / sqrt(-$z) ** 3;
+	1.0 / 6 - $z / 120 + $z * $z / 5040 - $z * $z * $z / 362880
 }
 
 sub error($$) {
