@@ -29,6 +29,9 @@ print "END\n";
 print <<'END';
 set logscale x
 set grid
+set xlabel "Thrust"
+set ylabel "Isp"
+set offsets graph 0.05, graph 0.05, graph 0.05, graph 0.05
 plot $graph with labels, $graph with points
 END
 
